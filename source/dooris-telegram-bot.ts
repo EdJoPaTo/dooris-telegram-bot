@@ -23,6 +23,8 @@ if (!token) {
 	);
 }
 
+let username: string;
+
 const bot = new Bot(token);
 
 bot.use(generateUpdateMiddleware());
@@ -141,8 +143,6 @@ bot.on("channel_post", async (ctx) => {
 	return ctx.leaveChat();
 });
 
-let username: string;
-
 await bot.api.setMyShortDescription(
 	"Finde den Zustand der CCCHH Tür heraus - Frag Dooris. Bot von @EdJoPaTo",
 );
@@ -158,6 +158,9 @@ await bot.api.setMyCommands([
 
 await bot.start({
 	onStart(botInfo) {
+		if (!botInfo.username) {
+			throw new Error("Only works with Bots with usernames");
+		}
 		username = botInfo.username;
 		console.log(new Date(), "Bot starts as", botInfo.username);
 	},
